@@ -1,0 +1,19 @@
+[Unit]
+Description=Odoo {{ version }}
+After=postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User={{ user }}
+Group={{ user }}
+ExecStart={{ venv_dir }}/bin/python {{ install_dir }}/odoo-bin -c {{ install_dir }}/odoo.conf
+KillMode=mixed
+TimeoutSec=30
+StandardOutput=journal
+StandardError=journal
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

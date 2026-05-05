@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  web:
+    image: odoo:{{ version }}
+    depends_on:
+      - db
+    ports:
+      - "{{ port }}:8069"
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ./custom-addons:/mnt/custom-addons
+    environment:
+      - HOST=db
+      - PORT=5432
+      - USER=odoo
+      - PASSWORD={{ db_password }}
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_PASSWORD={{ db_password }}
+      - POSTGRES_USER=odoo
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  odoo-data:
+  postgres-data:
